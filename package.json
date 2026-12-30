@@ -1,0 +1,18 @@
+{
+  "name": "signal-stabilizer-pro-android",
+  "version": "3.0.0",
+  "private": true,
+  "description": "신호 안정화기 Pro - Android APK Build Bundle (Capacitor · GitHub Actions · WebView)",
+  "scripts": {
+    "cap:add": "npx cap add android && node scripts/patch-capacitor-android.mjs",
+    "cap:sync": "npx cap sync android && node scripts/patch-capacitor-android.mjs",
+    "cap:open": "npx cap open android",
+    "android:init": "node -e \"const fs=require('fs'),cp=require('child_process');if(!fs.existsSync('android'))cp.execSync('npx cap add android',{stdio:'inherit'});cp.execSync('npx cap sync android',{stdio:'inherit'});\" && node scripts/patch-capacitor-android.mjs",
+    "apk:debug": "node -e \"const fs=require('fs'),cp=require('child_process');try{fs.chmodSync('android/gradlew',0o755);}catch{}cp.execSync('./gradlew assembleDebug --no-daemon',{cwd:'android',stdio:'inherit'});\""
+  },
+  "dependencies": {
+    "@capacitor/android": "6.1.2",
+    "@capacitor/cli": "6.1.2",
+    "@capacitor/core": "6.1.2"
+  }
+}
